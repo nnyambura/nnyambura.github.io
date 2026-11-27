@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>$title — $name</title>
+  <meta name="description" content="$description">
+  <meta name="author" content="$name">
+  <meta property="og:title" content="$title">
+  <meta property="og:description" content="$description">
+  <meta property="og:type" content="$page_type">
+  <meta name="twitter:card" content="summary">
+  $canonical
+  <link rel="stylesheet" href="${prefix}assets/style.css">
+  <link rel="stylesheet" href="${prefix}assets/highlight.css">
+  <script defer src="${prefix}assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="nav">
+    <a class="brand" href="${prefix}index.html" aria-label="$name — home"><img class="avatar" src="$portrait_url" alt="$name"></a>
+    <nav aria-label="Main navigation">
+      <a href="${prefix}index.html">Home</a>
+      <a href="${prefix}index.html#writeups">Write-ups</a>
+      $projects_nav
+      <a href="${prefix}index.html#about">About</a>
+    </nav>
+  </header>
+  $body
+  <footer><span>© $year $name · $footer_text</span><a href="${prefix}index.html#writeups">Write-ups</a></footer>
+</div>
+<dialog aria-label="Enlarged article image"><button aria-label="Close enlarged image">×</button><img alt=""></dialog>
+</body>
+</html>

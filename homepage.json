@@ -1,0 +1,15 @@
+{
+  "eyebrow": "Cybersecurity portfolio",
+  "intro": "I write about the machines I work through on Hack The Box: what I tried, what worked, and what I learned.",
+  "button_text": "Read my write-ups",
+  "writeups_title": "HTB write-ups",
+  "writeups_intro": "My walkthroughs of retired Hack The Box machines.",
+  "filter_tags": ["Active Directory", "Web security", "Network security"],
+  "about_heading": "What I’m learning",
+  "about_paragraphs": [
+    "I’m studying cybersecurity, with a focus on penetration testing, Active Directory, and network security. I use labs to practise and work through the things I don’t yet understand.",
+    "These write-ups are my record of that work. I’m also interested in building my own AI agents and understanding how to secure them."
+  ],
+  "interests": ["Penetration testing", "Active Directory", "Network security", "Secure AI"],
+  "footer_text": "Cybersecurity portfolio"
+}

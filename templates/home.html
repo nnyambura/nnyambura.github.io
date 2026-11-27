@@ -1,0 +1,25 @@
+<main id="main">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">$eyebrow</div>
+      <h1>$name</h1>
+      <p>$intro</p>
+      <a class="button" href="#writeups">$button_text <span aria-hidden="true">↗</span></a>
+    </div>
+    <figure class="portrait"><img src="$portrait_url" alt="$name" width="1280" height="1600"></figure>
+  </section>
+  <section id="writeups" aria-labelledby="writeups-title">
+    <div class="section-head"><div><div class="section-num">Walkthroughs</div><h2 id="writeups-title">$writeups_title</h2><p>$writeups_intro</p></div><span id="count" aria-live="polite">$count write-ups</span></div>
+    <div class="tools">
+      <div class="filters" aria-label="Filter write-ups by topic">$filters</div>
+      <label><input id="search" class="search" type="search" placeholder="Search topics or machines…" aria-label="Search write-ups"></label>
+    </div>
+    <div class="grid">$cards</div>
+    <p id="empty" class="empty" hidden>No write-ups match. Try another search or choose All.</p>
+  </section>
+  $projects
+  <section class="about" id="about">
+    <div><div class="section-num">About me</div><h2>$about_heading</h2></div>
+    <div>$about_paragraphs<div class="focus">$interests</div></div>
+  </section>
+</main>

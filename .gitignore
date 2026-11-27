@@ -1,0 +1,12 @@
+# Generated output and local previews
+site/
+portfolio-preview.html
+build-report.json
+test-results.json
+__pycache__/
+.venv/
+.obsidian/
+# Keep unfinished/private work outside this public repository.
+drafts/
+# Original Medium references are included in the download only.
+legacy/
