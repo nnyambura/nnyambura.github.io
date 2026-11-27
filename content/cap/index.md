@@ -18,7 +18,7 @@ eligibility_source: https://labs.hackthebox.com/achievement/machine/2120988/351
 
 In this write-up, I demonstrate how I pawned the CAP machine on Hack The Box
 
-*Image 1 is missing from the available files.* [Original image source](https://cdn-images-1.medium.com/max/800/0*SyPuOkv_1p9RVm74.png)
+![Screenshot 1](images/image-01.png)
 
 <https://app.hackthebox.com/machines/Cap?tab=machine_walkthroughs>
 
@@ -26,7 +26,7 @@ In this write-up, I demonstrate how I pawned the CAP machine on Hack The Box
 
 ### Nmap
 
-*Image 2 is missing from the available files.* [Original image source](https://cdn-images-1.medium.com/max/800/1*d7YJaONqrVWuPdVQL1Oweg.png)
+![Screenshot 2](images/image-02.png)
 
 Open ports: 21, 22 & 80.
 
@@ -38,7 +38,7 @@ Checked if it allows anonymous login but the login failed, which means the anony
 
 From the nmap scan above, the result show there’s a Python-based server gunicorn running on port 80. Browsing the page showed the following:
 
-*Image 3 is missing from the available files.* [Original image source](https://cdn-images-1.medium.com/max/800/1*cp5VMDGk6Oe1la3KHVN0JA.png)
+![Screenshot 3](images/image-03.png)
 
 The pages shows a security dashboard. Browsing through the dashboard tabs, I found that the page is running some system commands such as netstat and ipconfig verified through /ip & /netstat.
 
@@ -48,7 +48,7 @@ IDOR is a web-application vulnerability that allows one access data belonging to
 
 Upon browsing to the Security Snapshot, the URL changes to <http://10.129.108.235/data/1>. Changing the id to different numbers such as 0 allows us to view captures by other users in the application.
 
-*Image 4 is missing from the available files.* [Original image source](https://cdn-images-1.medium.com/max/800/1*BwyKY9YlaaxYVICHJHjnaQ.png)
+![Screenshot 4](images/image-04.png)
 
 ------------------------------------------------------------------------
 
@@ -58,7 +58,7 @@ After downloading .pcap from user of id 0, I opened wireshark for inspection an
 
 The credentials gave access to the FTP service.
 
-*Image 5 is missing from the available files.* [Original image source](https://cdn-images-1.medium.com/max/800/1*GRTbgK0-hmZXzhw5t4GzNg.png)
+![Screenshot 5](images/image-05.png)
 
 Here, we get a user.txt file which contains the user flag.
 
@@ -66,7 +66,7 @@ Here, we get a user.txt file which contains the user flag.
 
 The same credentials gave access to ssh.
 
-*Image 6 is missing from the available files.* [Original image source](https://cdn-images-1.medium.com/max/800/1*U1ADfFeyaWP_O-XdWIoYog.png)
+![Screenshot 6](images/image-06.png)
 
 ------------------------------------------------------------------------
 
@@ -74,7 +74,7 @@ The same credentials gave access to ssh.
 
 Transfered the linpeas.sh script, ran it on the target and revealed something interesting. Under capabilities, we find that /usr/bin/python3.8 binary has some capabilities set which could allow any user to set their id. In this case, I changed the id to 0 which is root’s and boom, I got root access.
 
-*Image 7 is missing from the available files.* [Original image source](https://cdn-images-1.medium.com/max/800/1*macubYDpd6_3zle0-T3_lw.png)
+![Screenshot 7](images/image-07.png)
 
 For the privilege escalation, I used a one-liner from GTFO bins:
 
@@ -82,7 +82,7 @@ For the privilege escalation, I used a one-liner from GTFO bins:
 python -c 'import os; os.setuid(0); os.execl("/bin/sh", "sh")'
 ```
 
-*Image 8 is missing from the available files.* [Original image source](https://cdn-images-1.medium.com/max/800/1*_2T6htMPoRXtNM7vlmlISg.png)
+![Screenshot 8](images/image-08.png)
 
 This could also have been done by invoking the python shell and setting the user id to 0.
 

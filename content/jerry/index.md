@@ -18,7 +18,7 @@ eligibility_source: https://www.hackthebox.com/machines/jerry
 
 Jerry is an beginner-friendly, easy-difficulty rated machine. It includes a misconfigured Apache Tomcat application that provides credentials to the Web Application manager which allows us to upload a Web Application Archive File with a crafted reverse shell code that in turn provides access to the Windows host machine.
 
-*Image 1 is missing from the available files.* [Original image source](https://cdn-images-1.medium.com/max/800/1*UenbySvk04UviMqg1r6LRA.png)
+![Screenshot 1](images/image-01.png)
 
 <https://app.hackthebox.com/machines/Jerry>
 
@@ -56,15 +56,15 @@ From the output, the machine exposes port 8080 which seems to be running Apache 
 
 <http://10.129.88.249:8080/>
 
-*Image 2 is missing from the available files.* [Original image source](https://cdn-images-1.medium.com/max/800/1*vmrBDlmMyLcCFz9vMSGLrQ.png)
+![Screenshot 2](images/image-02.png)
 
 During navigation, I found out that the application is misconfigured and exposes Tomcats default logins tomcat:s3cret after clicking on the Manage App button.
 
-*Image 3 is missing from the available files.* [Original image source](https://cdn-images-1.medium.com/max/800/1*Gfoz9EzYdFntdpEJaef6-g.png)
+![Screenshot 3](images/image-03.png)
 
 The page is protected by a Basic HTTP Authentication form. Using the credentials, I gained access to the applications dashboard.
 
-*Image 4 is missing from the available files.* [Original image source](https://cdn-images-1.medium.com/max/800/1*f__M-iqQg0WDpqfydhgOig.png)
+![Screenshot 4](images/image-04.png)
 
 Tomcats Web Application Manager allows .war file uploads. WAR uploads are allowed since Java Web Applications can contain many files including jsp(s), servlets, images and so on. Taking advantage of this, I crafted a reverse-shell payload using Metasploit’s msfvenom.
 
@@ -78,7 +78,7 @@ The payload above creates a file, Java web application compatible shell.war that
 
 I uploaded the shell.war, deployed it.
 
-*Image 5 is missing from the available files.* [Original image source](https://cdn-images-1.medium.com/max/800/1*v-FpcNtukDM0H2TJdom_-w.png)
+![Screenshot 5](images/image-05.png)
 
 **Netcat listener**
 
@@ -88,13 +88,13 @@ I set up a netcat listener on my machine which captured the reverse-shell after 
 nc -nlvp 1234
 ```
 
-*Image 6 is missing from the available files.* [Original image source](https://cdn-images-1.medium.com/max/800/1*bFtO3I9yIrgPivBEIBl4Ew.png)
+![Screenshot 6](images/image-06.png)
 
 **Root Flag**
 
 Navigated to the Administrator’s user account where both user and root flags were.
 
-*Image 7 is missing from the available files.* [Original image source](https://cdn-images-1.medium.com/max/800/1*wQXBkKPwsK1z99OOf8JeAg.png)
+![Screenshot 7](images/image-07.png)
 
 Happy Hacking!
 

@@ -18,7 +18,7 @@ eligibility_source: https://labs.hackthebox.com/achievement/machine/981205/1
 
 In this box, I demonstrate how to get a root shell in Lame Machine on HTB
 
-*Image 1 is missing from the available files.* [Original image source](https://cdn-images-1.medium.com/max/800/0*dM1yKoEM2o02LEzN.png)
+![Screenshot 1](images/image-01.png)
 
 [https://app.hackthebox.com/machines/Lame](https://app.hackthebox.com/machines/Lame?tab=machine_info)
 

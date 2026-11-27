@@ -16,7 +16,7 @@ eligibility_source: https://labs.hackthebox.com/achievement/machine/1521382/627
 
 ------------------------------------------------------------------------
 
-*Image 1 is missing from the available files.* [Original image source](https://cdn-images-1.medium.com/max/800/0*tMM349TUiGK8hX0Y.png)
+![Screenshot 1](images/image-01.png)
 
 <https://app.hackthebox.com/machines/Cicada>
 

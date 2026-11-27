@@ -18,7 +18,7 @@ eligibility_source: https://labs.hackthebox.com/achievement/machine/2473840/945
 
 In this write-up, I demonstrate how I rooted the ORION machine on Hack The Box.
 
-*Image 1 is missing from the available files.* [Original image source](https://cdn-images-1.medium.com/max/800/0*PQUz0-Eov-VP_hec.png)
+![Screenshot 1](images/image-01.png)
 
 ## Enumeration
 
@@ -203,11 +203,11 @@ Using the password obtained, together with the user, adam, found on the database
 
 Amongst the things on my checklist for privilege escalation, is checking the services running inside the target machine, listening only on localhost, which happened to be a telnet service. These services are usually not visible from the outside, so Nmap cannot find them.
 
-*Image 11 is missing from the available files.* [Original image source](https://cdn-images-1.medium.com/max/800/1*4WQF32-g2ZbK7sPk7gsUug.png)
+![Screenshot 11](images/image-11.png)
 
 Check the version of the telnetd service on the machine
 
-*Image 12 is missing from the available files.* [Original image source](https://cdn-images-1.medium.com/max/800/1*qp8z7StCWo3EtKUJ7WcCaw.png)
+![Screenshot 12](images/image-12.png)
 
 The system was running inetutils version 2.7 which appeared to be vulnerable to CVE-2026–24061: <https://github.com/LucasPDiniz/CVE-2026-24061>.
 
