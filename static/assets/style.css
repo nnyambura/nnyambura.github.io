@@ -76,3 +76,25 @@ footer .contact{display:flex;gap:22px}
 footer .contact a{color:var(--muted)}
 footer .contact a:hover{color:var(--accent)}
 @media(max-width:550px){footer .contact{margin-top:10px;flex-wrap:wrap}}
+
+/* ---- Phone menu: logo left, menu button right, links drop down ---- */
+.menu-toggle{display:none}
+@media(max-width:760px){
+  .nav{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;min-height:72px;padding:0;position:relative}
+  .brand .logo{width:42px;height:42px}
+  .menu-toggle{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:0 11px;background:transparent;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+  .menu-toggle span{display:block;height:2px;width:100%;background:var(--text);border-radius:2px;transition:transform .2s,opacity .2s}
+  .menu-open .menu-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu-open .menu-toggle span:nth-child(2){opacity:0}
+  .menu-open .menu-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .nav nav{display:none;position:absolute;top:100%;left:0;right:0;z-index:20;flex-direction:column;align-items:stretch;gap:0;padding:8px 0 14px;background:var(--bg);border-bottom:1px solid var(--line);font-size:16px;font-weight:600}
+  .menu-open .nav nav{display:flex}
+  .nav nav a{padding:13px 4px;border-top:1px solid var(--line)}
+  .nav nav a:first-child{border-top:0}
+  .nav .social{margin:12px 0 0;align-self:flex-start;border:1px solid var(--line)!important;padding:8px 18px}
+  .intro .portrait{grid-row:auto;justify-self:center;width:180px}
+  .intro{grid-template-columns:1fr;padding:36px 0 40px;gap:28px}
+}
+
+/* ---- Phones: left-aligned text (justified text leaves wide gaps on narrow screens) ---- */
+@media(max-width:760px){.prose p,.prose li,.intro p,.card p,.docs-head p{text-align:left;hyphens:manual;-webkit-hyphens:manual}}
