@@ -96,5 +96,3 @@ footer .contact a:hover{color:var(--accent)}
   .intro{grid-template-columns:1fr;padding:36px 0 40px;gap:28px}
 }
 
-/* ---- Phones: left-aligned text (justified text leaves wide gaps on narrow screens) ---- */
-@media(max-width:760px){.prose p,.prose li,.intro p,.card p,.docs-head p{text-align:left;hyphens:manual;-webkit-hyphens:manual}}
