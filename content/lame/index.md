@@ -11,6 +11,7 @@ platform: Hack The Box
 os: Linux
 status: retired
 published: true
+cover: images/image-01.png
 eligibility_source: https://labs.hackthebox.com/achievement/machine/981205/1
 ---
 
@@ -295,11 +296,3 @@ lhost => 10.10.14.243
 The initial exploit on Metasploit didn’t run because there was a firewall in place blocking the the backdoor opened on port 6200. After running `ss -tulnp` , I found so many ports listening which means they are all behind a firewall. Triggering the backdoor on port 6200 on the local host landed me directly on the root shell.
 
 Happy Hacking:)
-
-Tagged in <a href="https://medium.com/tag/cybersecurity" class="p-tag">Cybersecurity</a>, <a href="https://medium.com/tag/hackthebox" class="p-tag">Hackthebox</a>, <a href="https://medium.com/tag/hackthebox-walkthrough" class="p-tag">Hackthebox Walkthrough</a>
-
-By <a href="https://medium.com/@cyb3rk1ngg" class="p-author h-card">knjoroge</a> on [October 22, 2026](https://medium.com/p/a37dc52a4330).
-
-<a href="https://medium.com/@cyb3rk1ngg/lame-htb-a37dc52a4330" class="p-canonical">Canonical link</a>
-
-Exported from [Medium](https://medium.com) on November 26, 2026.

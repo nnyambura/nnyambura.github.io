@@ -11,6 +11,7 @@ platform: Hack The Box
 os: Linux
 status: retired
 published: true
+cover: images/image-01.png
 eligibility_source: https://labs.hackthebox.com/achievement/machine/2120988/351
 ---
 
@@ -92,11 +93,3 @@ import os
 os.setuid(0)
 os.system("sh")
 ```
-
-Tagged in <a href="https://medium.com/tag/htb" class="p-tag">Htb</a>, <a href="https://medium.com/tag/ctf" class="p-tag">Ctf</a>, <a href="https://medium.com/tag/cybersecurity" class="p-tag">Cybersecurity</a>
-
-By <a href="https://medium.com/@cyb3rk1ngg" class="p-author h-card">knjoroge</a> on [September 5, 2026](https://medium.com/p/52c3464c63ad).
-
-<a href="https://medium.com/@cyb3rk1ngg/cap-htb-52c3464c63ad" class="p-canonical">Canonical link</a>
-
-Exported from [Medium](https://medium.com) on November 26, 2026.

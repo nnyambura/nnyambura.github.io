@@ -11,6 +11,7 @@ platform: Hack The Box
 os: Windows
 status: retired
 published: true
+cover: images/image-01.png
 eligibility_source: https://www.hackthebox.com/machines/jerry
 ---
 
@@ -97,11 +98,3 @@ Navigated to the Administrator’s user account where both user and root flags w
 ![Screenshot 7](images/image-07.png)
 
 Happy Hacking!
-
-Tagged in <a href="https://medium.com/tag/cybersecurity" class="p-tag">Cybersecurity</a>, <a href="https://medium.com/tag/hackthebox-walkthrough" class="p-tag">Hackthebox Walkthrough</a>, <a href="https://medium.com/tag/hacking" class="p-tag">Hacking</a>, <a href="https://medium.com/tag/ethical-hacking" class="p-tag">Ethical Hacking</a>, <a href="https://medium.com/tag/apache-tomcat" class="p-tag">Apache Tomcat</a>
-
-By <a href="https://medium.com/@cyb3rk1ngg" class="p-author h-card">knjoroge</a> on [November 26, 2026](https://medium.com/p/55cc8c416a9e).
-
-<a href="https://medium.com/@cyb3rk1ngg/jerry-htb-55cc8c416a9e" class="p-canonical">Canonical link</a>
-
-Exported from [Medium](https://medium.com) on November 26, 2026.

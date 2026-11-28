@@ -11,6 +11,7 @@
   <meta property="og:type" content="$page_type">
   <meta name="twitter:card" content="summary">
   $canonical
+  <link rel="icon" href="${prefix}assets/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="${prefix}assets/style.css">
   <link rel="stylesheet" href="${prefix}assets/highlight.css">
   <script defer src="${prefix}assets/app.js"></script>
@@ -19,16 +20,19 @@
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
   <header class="nav">
-    <a class="brand" href="${prefix}index.html" aria-label="$name — home"><img class="avatar" src="$portrait_url" alt="$name"></a>
+    <a class="brand" href="${prefix}index.html" aria-label="$name — home"><img class="logo" src="${prefix}assets/logo.svg" alt="GN" width="52" height="52"></a>
     <nav aria-label="Main navigation">
       <a href="${prefix}index.html">Home</a>
+      <a href="${prefix}index.html#about">About</a>
       <a href="${prefix}index.html#writeups">Write-ups</a>
       $projects_nav
-      <a href="${prefix}index.html#about">About</a>
+      <a href="${prefix}reflections.html">Reflections</a>
+      <a href="${prefix}documentation.html">Technical Documentation</a>
+      $linkedin
     </nav>
   </header>
   $body
-  <footer><span>© $year $name · $footer_text</span><a href="${prefix}index.html#writeups">Write-ups</a></footer>
+  <footer><span>© $year $name</span><div class="contact">$contact</div></footer>
 </div>
 <dialog aria-label="Enlarged article image"><button aria-label="Close enlarged image">×</button><img alt=""></dialog>
 </body>

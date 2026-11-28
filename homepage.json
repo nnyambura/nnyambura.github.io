@@ -1,15 +1,18 @@
 {
-  "eyebrow": "Cybersecurity portfolio",
-  "intro": "I write about the machines I work through on Hack The Box: what I tried, what worked, and what I learned.",
-  "button_text": "Read my write-ups",
-  "writeups_title": "HTB write-ups",
-  "writeups_intro": "My walkthroughs of retired Hack The Box machines.",
-  "filter_tags": ["Active Directory", "Web security", "Network security"],
-  "about_heading": "What I’m learning",
+  "about_heading": "About me",
   "about_paragraphs": [
-    "I’m studying cybersecurity, with a focus on penetration testing, Active Directory, and network security. I use labs to practise and work through the things I don’t yet understand.",
-    "These write-ups are my record of that work. I’m also interested in building my own AI agents and understanding how to secure them."
+    "I’m Gerald Njoroge, an MSIT student at Carnegie Mellon University Africa focused on offensive security. I practise hacking on Hack The Box and do write-ups, not just for me but also for folks looking for help on how to solve these boxes.",
+    "I’m working towards becoming a security engineer who also understands AI in depth, including how to build AI agents and how to secure them. I also founded ZinduaCyber, a cybersecurity education brand that helps African students get started in the field (currently underway).",
+    "Outside security, I read widely, obsessed with physical training, and write about productivity, discipline and growth. You’ll find those pieces under Reflections."
   ],
-  "interests": ["Penetration testing", "Active Directory", "Network security", "Secure AI"],
-  "footer_text": "Cybersecurity portfolio"
+  "writeups_title": "Write-ups",
+  "filter_tags": [
+    "Hack The Box",
+    "TryHackMe",
+    "Active Directory",
+    "Web security",
+    "Network security"
+  ],
+  "docs_intro": "Notes and guides from things I build, configure and secure.",
+  "reflections_intro": "Thoughts on productivity, discipline and growth, beyond the terminal."
 }

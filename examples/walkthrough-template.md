@@ -8,9 +8,15 @@ os: "Linux"
 status: "unconfirmed"
 published: false
 eligibility_source: ""
-# Optional: local image for the homepage card, relative to this article folder.
-# cover: "images/machine-logo.png"
+# Machine logo: shown on the card; the card colour is picked from it.
+cover: "images/logo.png"
+# Optional: force a card colour instead of the automatic one.
+# accent: "#33c5cc"
 ---
+
+![Machine logo](images/logo.png)
+
+[https://app.hackthebox.com/machines/MACHINE-NAME](https://app.hackthebox.com/machines/MACHINE-NAME)
 
 ## Overview
 
@@ -32,11 +38,16 @@ Add your own screenshots after copying them into this article's images folder:
 
 ## Initial access
 
-Explain the evidence that led to your next step.
+Explain the evidence that led to your next step. Use ### for each step so it
+appears, indented, in the "On this page" menu.
+
+### User flag
 
 ## Privilege escalation
 
 Explain the weakness and how you verified your access.
+
+### Root flag
 
 ## Fixes
 

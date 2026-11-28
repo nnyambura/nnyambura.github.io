@@ -22,8 +22,8 @@ Saving a note in Obsidian changes your local file. It does not automatically sen
 
 | File or folder | What you edit here |
 |---|---|
-| `config.json` | Display name, portrait location, site description and optional confirmed website URL. |
-| `homepage.json` | Introduction, button wording, write-ups heading, About paragraphs, interest labels, filter buttons and footer wording. |
+| `config.json` | Display name, portrait location, LinkedIn URL (`linkedin_url`), contact email (`email`, shown in the footer), site description and optional confirmed website URL. |
+| `homepage.json` | About me heading and paragraphs, interest labels, write-ups heading, filter buttons and the Technical Documentation and Reflections intros (`docs_intro`, `reflections_intro`). |
 | `content/jerry/index.md` | Jerry's article and its card information. Each machine has its own folder. |
 | `content/orion/images/` | Orion screenshots, kept separate from every other box. |
 | `static/assets/gerald-njoroge.jpeg` | Your original portrait. |
@@ -33,6 +33,10 @@ Saving a note in Obsidian changes your local file. It does not automatically sen
 | `templates/home.html` | Homepage section order and layout. |
 | `templates/card.html` | The structure of every walkthrough card. |
 | `templates/article.html` | Article header, reading area and table of contents. |
+| `documentation/<slug>/index.md` | One technical guide each, shown as cards on the Technical Documentation page. |
+| `reflections/<slug>/index.md` | One non-technical piece each, shown as cards on the Reflections page. Same properties as a guide. |
+| `fetch_images.py` | Downloads images listed in `images/SOURCES.json` (used for pieces imported from Medium). |
+| `examples/documentation-template.md` | Starter note to copy for a new guide. |
 | `projects.json` | Your project entries. Empty by default, so the Projects section and navigation link are hidden. |
 | `examples/walkthrough-template.md` | Starter note to copy for a new machine. Never published directly. |
 | `.github/workflows/pages.yml` | Instructions GitHub follows to build and publish. |
@@ -136,6 +140,7 @@ Suppose the new box is called `example-box`.
    os: "Linux"
    status: "retired"
    published: true
+   cover: "images/image-01.png"
    eligibility_source: "Paste the page where you confirmed publication is permitted"
    ---
    ```
@@ -151,7 +156,10 @@ Suppose the new box is called `example-box`.
 | `status` | `retired`, or `publication-permitted` for other content you have permission to publish. |
 | `published` | Must be the boolean `true` to include the note. `false` skips it. |
 | `eligibility_source` | Your record of why it can be published; the builder checks it exists but does not independently verify permission. |
-| `cover` | Optional relative path to an image for the card, for example `images/machine-logo.png`. Otherwise the card uses its existing letter design. |
+| `cover` | Path to the machine logo, for example `images/image-01.png`. It is shown on the card, and the card's colour is picked automatically from it. Without it the card shows two letters in teal. |
+| `accent` | Optional. Overrides the automatic card colour, for example `"#33c5cc"`. Use it when the picked colour looks wrong. |
+
+`platform` is free text, so a box from another platform just works: `platform: "TryHackMe"` shows **TryHackMe** on the card and article. ` / Retired` is added only when `status` is `retired`; with `publication-permitted` only the platform name is shown. Remember to put the right platform in `eligibility_source` too.
 
 Use quotes around text containing colons or special characters. `true` and `false` should not be quoted. Folder names should be lowercase, using hyphens instead of spaces. The folder name becomes the URL: `content/example-box/index.md` produces `articles/example-box.html`.
 
@@ -172,6 +180,26 @@ If your old note has `![[Pasted image 20261126102502.png]]`, either copy that ex
 Obsidian's `|300` image-size suffix is accepted; the site's responsive styles control display size. Images open larger when clicked. Standard Markdown alt text is preferable because it describes the image for readers who cannot see it.
 
 Configure Obsidian's attachment location to keep each note's screenshots together, or move them manually before publishing. A note's image link does not contain the image itself: copying the `.md` alone is insufficient. This is exactly what happened in `jerry.zip`.
+
+### Headings build the "On this page" menu
+
+Only real Markdown headings appear in the table of contents: `##` for main stages and `###` for steps inside them. A plain line such as `Privilege Escalation` or a bold line such as `**Root Flag**` is just text, so it never appears there. A typical structure:
+
+```markdown
+## Enumeration
+### Nmap
+### SMB shares
+## Foothold
+### Evil-WinRM access
+### User flag
+## Privilege Escalation
+### Dumping the SAM hive
+### Root flag
+```
+
+An image followed directly by a paragraph containing only a link (like the logo and the HTB machine link at the top of each write-up) is shown centred, with the link underneath it.
+
+Body paragraphs and list items are justified (`text-align:justify` under *Justified body text* at the end of `style.css`). Delete that rule to go back to left-aligned text.
 
 Supported: headings, emphasis, lists, links, tables, fenced code and local image embeds. Obsidian plugins, note transclusions, Dataview queries, and `[[links to other notes]]` are not converted into website features. Use ordinary Markdown links when linking pages.
 
@@ -221,13 +249,17 @@ An image change needs both the image file and the changed note committed. Keep e
 
 ## 8. Edit each homepage section
 
+### Logo
+
+The GN monogram in the top-left corner (also the browser-tab icon) is `static/assets/logo.svg`. It is plain SVG: the hexagon is the first `<path>`, the white letters are in the `<g>` group, and the teal stroke of the N is the last `<path>`. Change `stroke="#7ddbc8"` or `#edf3f2` to recolour it. Its size is set by `.brand .logo` in `style.css`.
+
 ### Name, page description and photo
 
-Edit `display_name` and `description` in `config.json`. To replace your portrait, place a new photo in `static/assets/` and change `portrait`, for example `assets/my-photo.jpg`. This updates both the small navigation photo and large homepage photo. The current CSS frames your supplied photo as a circular headshot; a different photo may need a different crop.
+Edit `display_name` and `description` in `config.json`. To replace your portrait, place a new photo in `static/assets/` and change `portrait`, for example `assets/my-photo.jpg`. This updates the homepage photo. The current CSS frames your supplied photo as a circular headshot; a different photo may need a different crop.
 
 ### Introduction and About
 
-Open `homepage.json`. Edit `intro`, `about_heading`, and the strings in `about_paragraphs`. Keep double quotes and commas valid. Each entry in `about_paragraphs` becomes a separate paragraph. `interests` controls the small labels beneath About. `eyebrow`, `button_text`, `writeups_title`, `writeups_intro`, and `footer_text` are also directly editable.
+Open `homepage.json`. The top of the homepage is the About me section: `about_heading` is its title and each string in `about_paragraphs` becomes a paragraph. Your portrait sits to the right. `writeups_title` is the heading above the cards. The footer shows only the copyright line, set in `templates/base.html`. Keep double quotes and commas valid.
 
 ### Search and filters
 
@@ -247,7 +279,7 @@ At the end of `style.css`, the comment `Circular headshot framing` marks the cro
 
 ### Navigation and section order
 
-Edit `templates/base.html` for navigation. Edit `templates/home.html` to rearrange sections. Words such as `$intro` are template placeholders filled from JSON; do not delete them unless you mean to remove that content.
+Edit `templates/base.html` for navigation. The LinkedIn button on the right appears once `linkedin_url` in `config.json` holds your profile address; leave it empty to hide it. Menu position, weight and spacing are in the `.nav` rules near the end of `style.css`. Edit `templates/home.html` to rearrange sections. Words such as `$about_heading` are template placeholders filled from JSON; do not delete them unless you mean to remove that content.
 
 ### Projects
 
@@ -265,7 +297,30 @@ Edit `templates/base.html` for navigation. Edit `templates/home.html` to rearran
 
 Replace the example URL with your real project URL. Adding an entry makes the Projects section and navigation link appear. Removing all entries hides them again. No project is fabricated or prefilled.
 
-## 9. Fix mistakes and recover an earlier version
+## 9. Technical Documentation
+
+The *Technical Documentation* menu item opens `documentation.html`. While there are no published guides, it shows a *Coming soon* panel. Each published guide becomes a card there, newest first, with a search box.
+
+To add a guide called `pfsense-vpn`:
+
+1. Create `documentation/pfsense-vpn/` and an `images/` folder inside it.
+2. Copy `examples/documentation-template.md` to `documentation/pfsense-vpn/index.md`.
+3. Fill in `title`, `date`, `summary`, `tags`, and set `published: true`. `cover` and `accent` work as they do for write-ups. No platform or eligibility fields are needed.
+4. Build, preview, then `git add documentation/pfsense-vpn`, commit and push.
+
+The guide's page is `documentation/pfsense-vpn.html`. The intro sentence under the page heading is `docs_intro` in `homepage.json`; the card layout is `templates/doc-card.html`; the empty-state wording is `templates/docs-empty.html`.
+
+### Reflections
+
+The *Reflections* page (`reflections.html`) works exactly like Technical Documentation, using the `reflections/` folder. Copy `examples/documentation-template.md` into `reflections/<slug>/index.md` for a new piece. Both pages are built by one function in `build.py` (`build_collection`) and share the `templates/collection*.html` files.
+
+The three pieces imported from Medium list their image addresses in `images/SOURCES.json`. Run `python fetch_images.py` once to download them before building.
+
+### Platform filters and footer
+
+`filter_tags` in `homepage.json` can contain platform names (`Hack The Box`, `TryHackMe`) as well as topics. A filter button only appears when at least one published write-up matches it. The footer shows your email and LinkedIn from `config.json`; remove either value to hide it.
+
+## 10. Fix mistakes and recover an earlier version
 
 For an unpublished local mistake, use your editor's Undo. For a published mistake, edit the source, commit the correction, and push again. GitHub retains previous commits, so you can inspect **History** for a file to compare changes. For a complete bad commit, `git revert COMMIT_ID` creates a new commit undoing it; inspect the result and push. Avoid force pushes or destructive reset commands while learning.
 
@@ -282,7 +337,7 @@ Common failures:
 | Draft appears in GitHub | `published: false` affects the website, not repository visibility. Keep private drafts outside a public repository. |
 | Upload worked but site did not change | Look at the Actions run; `git push` and successful deployment are separate steps. |
 
-## 10. Current image recovery
+## 11. Current image recovery
 
 Read `IMAGE-RECOVERY.md` for the exact file-by-file matches. Fourteen screenshots have been restored. Twenty image references remain missing: five machine logos and fifteen screenshots. None were replaced using a different machine's images.
 

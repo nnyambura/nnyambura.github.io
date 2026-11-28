@@ -11,6 +11,7 @@ platform: Hack The Box
 os: Linux
 status: retired
 published: true
+cover: images/image-01.png
 eligibility_source: https://labs.hackthebox.com/achievement/machine/2473840/945
 ---
 
@@ -233,11 +234,3 @@ And here we are, rooted the machine.
 - Always ensure that services running on the machine are up-to-date. We escalated our privileges by checking the telnetd daemon running on the target machine against the CVE’s related to the service.
 
 Happy Hacking!!!
-
-Tagged in <a href="https://medium.com/tag/cybersecurity" class="p-tag">Cybersecurity</a>, <a href="https://medium.com/tag/htb" class="p-tag">Htb</a>, <a href="https://medium.com/tag/hackthebox-walkthrough" class="p-tag">Hackthebox Walkthrough</a>
-
-By <a href="https://medium.com/@cyb3rk1ngg" class="p-author h-card">knjoroge</a> on [October 6, 2026](https://medium.com/p/178da1e4e97c).
-
-<a href="https://medium.com/@cyb3rk1ngg/orion-htb-178da1e4e97c" class="p-canonical">Canonical link</a>
-
-Exported from [Medium](https://medium.com) on November 26, 2026.
