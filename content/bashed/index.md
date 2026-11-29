@@ -1,7 +1,7 @@
 ---
 title: Bashed
 date: 2026-11-28
-summary: Explain the main finding and the route through this machine in one sentence.
+summary: This machine allows us to use cron jobs to elevate our privileges to root.
 tags:
   - Web security
   - Linux
@@ -20,8 +20,7 @@ cover: images/logo.png
 
 ## Overview
 
-Describe the lab and the main weaknesses you found.
-
+Bashed is an easy Linux machine focused on web fuzzing and locating exposed development files. After discovering a functional phpbash instance, access is gained as `www-data` and escalated to `scriptmanager` through sudo permissions. As direct crontab access is restricted, root escalation relies on identifying writable scripts executed by a root-owned scheduled task.
 ## Enumeration
 
 ### Nmap
